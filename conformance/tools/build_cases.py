@@ -59,6 +59,19 @@ def two_errors(text: str):
     return None if once is None else replace_first_value(once, 'xdtemporal-date', '2026-13-45')
 
 
+def reference_range(n: int, is_normal: str = 'true', included=('true', 'true')) -> str:
+    return (f'<sdc4:ReferenceRange><label>Range {n}</label><definition>Range {n}</definition>'
+            f'<interval><label>Interval {n}</label><lower_included>{included[0]}</lower_included>'
+            f'<upper_included>{included[1]}</upper_included><lower_bounded>false</lower_bounded>'
+            f'<upper_bounded>false</upper_bounded></interval><is-normal>{is_normal}</is-normal></sdc4:ReferenceRange>')
+
+
+def after_first_quantity_label(text: str, insert: str):
+    """The record with ``insert`` after the label of the first quantity whose label the value follows directly."""
+    m = re.search(r'<label>[^<]*</label>(?=\s*<xdquantity-value>)', text)
+    return None if m is None else text[:m.end()] + insert + text[m.end():]
+
+
 # name -> function(record text) -> mutated text or None (not applicable to this record)
 MUTATIONS = {
     'm-quantity-type': lambda t: replace_first_value(t, 'xdquantity-value', 'abc'),
@@ -71,6 +84,10 @@ MUTATIONS = {
     'm-boolean': lambda t: replace_first_value(t, 'true-value', 'maybe')
     or replace_first_value(t, 'false-value', 'maybe'),
     'm-two-errors': two_errors,
+    # Two repeated elements (ReferenceRange) in one value; only the second fails.
+    'm-repeat-second': lambda t: after_first_quantity_label(t, reference_range(1) + reference_range(2, 'maybe')),
+    # One value (an interval) failing in two of its elements.
+    'm-two-in-one-value': lambda t: after_first_quantity_label(t, reference_range(1, included=('maybe', 'perhaps'))),
     's-unknown-element': insert_unknown,
     's-missing-label': remove_first_label,
     's-duplicate-label': duplicate_first_label,

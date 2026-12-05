@@ -5,7 +5,10 @@
    {
     "code": "INV",
     "inserted": true,
-    "path": "/{https://semanticdatacharter.com/ns/sdc4/}dm-jkuyr38hydqaiwlq5vhp2rjr/{https://semanticdatacharter.com/ns/sdc4/}ms-eqika8chjyab0nbkqcoyrtce/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-r5fply6fvzhg90zybxgdx5cb/{https://semanticdatacharter.com/ns/sdc4/}ms-uwiosm2q9ym3ewr4de910s70/xdtemporal-datetime"
+    "path": "/{https://semanticdatacharter.com/ns/sdc4/}dm-jkuyr38hydqaiwlq5vhp2rjr/{https://semanticdatacharter.com/ns/sdc4/}ms-eqika8chjyab0nbkqcoyrtce/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-r5fply6fvzhg90zybxgdx5cb/{https://semanticdatacharter.com/ns/sdc4/}ms-uwiosm2q9ym3ewr4de910s70/xdtemporal-datetime",
+    "paths": [
+     "/{https://semanticdatacharter.com/ns/sdc4/}dm-jkuyr38hydqaiwlq5vhp2rjr/{https://semanticdatacharter.com/ns/sdc4/}ms-eqika8chjyab0nbkqcoyrtce/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-r5fply6fvzhg90zybxgdx5cb/{https://semanticdatacharter.com/ns/sdc4/}ms-uwiosm2q9ym3ewr4de910s70/xdtemporal-datetime"
+    ]
    }
   ],
   "unrecoverable": []

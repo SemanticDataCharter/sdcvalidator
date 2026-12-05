@@ -18,7 +18,7 @@ Two-tier validation:
 
 import copy
 import logging
-from typing import Union, Dict, Any, List, Optional, Iterator
+from typing import Union, Dict, Any, List, Optional, Iterator, Tuple
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from dataclasses import dataclass, field
@@ -32,7 +32,8 @@ from .error_classifier import ErrorClassifier
 from .error_mapper import ErrorMapper
 from .instance_modifier import InstanceModifier
 from .exceptions import SDC4StructuralValidationError, SDC4UnrecoverableError
-from .constants import EXCEPTIONAL_VALUE_CODES, ExceptionalValueType
+from .constants import EXCEPTIONAL_VALUE_CODES, STRUCTURAL_ELEMENTS, ExceptionalValueType
+from .paths import local_name
 from .schema_checker import (
     validate_sdc4_schema_compliance,
     SDC4SchemaValidationError
@@ -56,11 +57,12 @@ class ValidationResult:
 @dataclass
 class Recovery:
     """One value an ExceptionalValue covers after recovery."""
-    path: str              # the Clark-form path of the element whose value failed (as xmlschema reports it)
+    path: str              # the Clark-form path of the (first) element whose value failed (as xmlschema reports it)
     code: str              # the ISO 21090 code: "INV"
     name: str              # its name: "Invalid"
-    reason: str            # what failed, from the validator: the constraint, the pattern, the type
+    reason: str            # what failed, from the validator: the constraint, the pattern, the type ("; " between several)
     inserted: bool         # True if recovery inserted the ExceptionalValue; False if the record already carried one
+    paths: List[str] = field(default_factory=list)   # every failing element the ExceptionalValue covers, in document order
 
 
 @dataclass
@@ -263,19 +265,17 @@ class SDC4Validator:
         self, xml_source: Union[str, Path, ET.Element, XMLResource]
     ) -> Iterator[Dict[str, Any]]:
         """
-        Iterate over validation errors with their mapped ExceptionalValue types.
+        Iterate over every validation error with its mapped ExceptionalValue type.
 
-        Structural-element errors (which cannot be recovered) are skipped.
+        An error no ExceptionalValue can cover (one on a structural element such as a label) is
+        included with ``exceptional_value_type`` None.
 
         Yields:
             Dictionaries containing error details and the mapped EV type.
         """
         tree = self._to_tree(xml_source)
         for error in self._schema_errors(tree, xml_source):
-            ev_type = self.error_mapper.map_error(error)
-            if ev_type is None:
-                continue
-            yield self.error_mapper.get_error_summary(error, ev_type)
+            yield self.error_mapper.get_error_summary(error, self.error_mapper.map_error(error))
 
     def validate_and_report(
         self, xml_source: Union[str, Path, ET.Element, XMLResource]
@@ -367,32 +367,56 @@ class SDC4Validator:
             raise SDC4StructuralValidationError(structural)
 
         result = RecoveryResult(tree=tree)
-        covered: Dict[int, Recovery] = {}
+        # One ExceptionalValue per value: the errors are grouped by the element that holds the value
+        # (a value can fail in more than one element), and each group is covered once.
+        groups: Dict[int, Tuple[ET.Element, List[XMLSchemaValidationError]]] = {}
         for error in errors:
             ev_type = self.error_mapper.map_error(error)
-            reason = " ".join((error.reason or error.message or "").split())
             target = self.instance_modifier._find_element_by_xpath(root, error.path) if error.path else None
             parent = self.instance_modifier._find_parent_element(root, target) if target is not None else None
-            if ev_type is None or parent is None:
+            if ev_type is None or parent is None or local_name(error.path) in STRUCTURAL_ELEMENTS:
                 result.unrecoverable.append(error)
                 continue
-            if id(parent) in covered:          # a second failure in a value already covered
-                continue
+            groups.setdefault(id(parent), (parent, []))[1].append(error)
+
+        covered_errors: List[XMLSchemaValidationError] = []
+        for parent, group in groups.values():
+            paths = [e.path for e in group]
+            reason = "; ".join(" ".join((e.reason or e.message or "").split()) for e in group)
             existing = next((c for c in parent if isinstance(c.tag, str)
                              and c.tag.rsplit("}", 1)[-1] in EXCEPTIONAL_VALUE_CODES), None)
             if existing is not None:
                 code = existing.tag.rsplit("}", 1)[-1]
-                rec = Recovery(path=error.path, code=code, name=ExceptionalValueType.from_code(code).ev_name,
-                               reason=reason, inserted=False)
-            elif self.instance_modifier.insert_exceptional_value(
-                    root=root, xpath=error.path, ev_type=ev_type, reason=error.reason):
-                rec = Recovery(path=error.path, code=ev_type.code, name=ev_type.ev_name, reason=reason, inserted=True)
-            else:
-                result.unrecoverable.append(error)
+                result.recoveries.append(Recovery(path=paths[0], code=code, name=ExceptionalValueType.from_code(code).ev_name,
+                                                  reason=reason, inserted=False, paths=paths))
+                covered_errors.extend(group)
                 continue
-            covered[id(parent)] = rec
-            result.recoveries.append(rec)
+            codes = {self.error_mapper.map_error(e) for e in group}
+            ev_type = codes.pop() if len(codes) == 1 else ExceptionalValueType.INV
+            if self.instance_modifier.insert_exceptional_value(root=root, xpath=paths[0], ev_type=ev_type, reason=reason):
+                result.recoveries.append(Recovery(path=paths[0], code=ev_type.code, name=ev_type.ev_name,
+                                                  reason=reason, inserted=True, paths=paths))
+                covered_errors.extend(group)
+            else:
+                result.unrecoverable.extend(group)
+
+        self._account(result, errors, covered_errors)
         return result
+
+    @staticmethod
+    def _account(result: RecoveryResult, errors: List[XMLSchemaValidationError],
+                 covered: List[XMLSchemaValidationError]) -> None:
+        """
+        Every error is covered by an ExceptionalValue or listed as unrecoverable. If the count ever
+        disagrees, the record is refused: the errors not accounted for become unrecoverable (all of
+        them, if none can be singled out). Never raises into the caller and never leaves ``ok`` True.
+        """
+        accounted = {id(e) for e in result.unrecoverable} | {id(e) for e in covered}
+        missing = [e for e in errors if id(e) not in accounted]
+        if missing or len(covered) + len(result.unrecoverable) != len(errors):
+            logger.error("recovery accounted for %d of %d errors; refusing the record",
+                         len(covered) + len(result.unrecoverable), len(errors))
+            result.unrecoverable.extend(missing or errors)
 
     def validate_with_recovery(
         self,

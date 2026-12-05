@@ -6,6 +6,29 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- **Recovery accounts for every error in a value.** A value that fails in more than one element (an
+  interval's bounds, a temporal value's parts) gets one ExceptionalValue that covers them all, as
+  the reference model allows one per value; `Recovery.paths` lists every failing element and
+  `Recovery.reason` every reason (`path` stays the first). When the codes differ the ExceptionalValue
+  is `INV`. `recover()` checks that every error is either in a recovery's `paths` or in
+  `unrecoverable`; a count that disagrees refuses the record (logged, never raised).
+- **Repeated elements are located by position.** An element with same-named siblings is found by the
+  position xmlschema reports (`ReferenceRange[2]`), so a failure in one of them is recovered in that
+  one. A path step that does not name a single element is never guessed.
+- **Element names are read the same way from every path form** (Clark, prefixed, bare), by one
+  helper (`sdcvalidator.paths`), so the structural-element check holds for namespace-qualified
+  elements too.
+- `validate_and_report()["errors"]` and `iter_errors_with_mapping()` include errors no
+  ExceptionalValue can cover, with `exceptional_value_type` None (they were in `semantic_errors`
+  only).
+
+### Added
+
+- **16 conformance cases**: `m-two-in-one-value` and `m-repeat-second` for each model, 167 in all.
+  Each expected recovery gains `paths`; the expectations are otherwise unchanged.
+
 ## [4.6.3] - 2026-10-31
 
 ### Fixed

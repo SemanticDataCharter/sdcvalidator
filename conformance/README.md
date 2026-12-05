@@ -14,8 +14,10 @@ expected result (`expected/<case>.json`). An implementation conforms when, for e
 - `semantic`: the same semantic (Tier 2) errors, by path, each with the same ISO 21090 ExceptionalValue
   code (`INV`, `NI`, ...);
 - `recover`: the same recovery outcome. Either `{"rejected": "structural"}` (a structural error stops
-  recovery), or `ok`, the values covered (path, code, and whether the ExceptionalValue was inserted
-  now or was already in the record) and the errors no ExceptionalValue covers;
+  recovery), or `ok`, the values covered (path, every failing element the ExceptionalValue covers
+  (`paths`), code, and whether the ExceptionalValue was inserted now or was already in the record)
+  and the errors no ExceptionalValue covers. Every semantic error is in one recovery's `paths` or in
+  `unrecoverable`;
 - `recovered` (when recovery inserted anything): a recovered record whose W3C Canonical XML 2.0 form is
   identical to the file named.
 
@@ -42,6 +44,8 @@ For each model:
 | `m-token`, `m-boolean` | A value outside its enumeration |
 | `m-string-empty` | An empty string where a pattern requires content |
 | `m-two-errors` | Two semantic errors in one record |
+| `m-two-in-one-value` | One value (an interval) failing in two of its elements: one ExceptionalValue covers both |
+| `m-repeat-second` | Two repeated elements (ReferenceRange) in one value, only the second failing: the second is the one covered |
 | `m-maxlength`, `m-mininclusive`, `m-maxinclusive` | A value that breaks a length or range facet |
 | `m-pattern` | A value that breaks a pattern |
 | `m-assertion` | A record that fails an XSD 1.1 assertion (the Torvale order model only) |
@@ -51,7 +55,7 @@ For each model:
 Each mutation changes the first matching element in document order, so the cases are reproducible
 (`tools/build_cases.py`). The facet and assertion cases are found from the schema: the first value
 (or child) the constraint applies to whose mutation gives exactly one error, from exactly that
-constraint. A model that has no such value gets no such case, so the counts differ by model (151 cases
+constraint. A model that has no such value gets no such case, so the counts differ by model (167 cases
 in all). The real records are large (up to about 150 KB), which makes the suite about 30 MB of plain
 text; that is the price of testing against records as they are actually written.
 
@@ -89,3 +93,6 @@ the new expectations before its next release.
 - **4.6.3**: the mapper decides by the constraint instead; enumerations are `OTH`, the other facets,
   fixed values and assertions `INV`. 31 cases added for length, range, pattern and assertion
   failures, 151 in all.
+- **4.7.0**: each recovery lists every failing element its ExceptionalValue covers (`paths`), and
+  repeated elements are located by position. 16 cases added (`m-two-in-one-value`,
+  `m-repeat-second`), 167 in all; the existing expectations gain `paths` and are otherwise unchanged.
