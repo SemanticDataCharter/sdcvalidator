@@ -6,6 +6,19 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- **Schemas load from local files only.** `SDC4Validator(path)` (and the CLI and MCP server, which use
+  it) builds the schema with `allow='local'`. The reference model's URL
+  (`https://semanticdatacharter.com/ns/sdc4/sdc4.xsd`) resolves to a `sdc4.xsd` beside the model when
+  there is one, and otherwise to the copy now bundled with sdcvalidator (byte-identical to the
+  published one), so validation never needs the network. A schema that includes or imports anything
+  over the network is refused. Schemas you build yourself and pass in are unchanged; `load_schema()`
+  gives you the same behaviour.
+- **A record read from a file must not have a DOCTYPE.** SDC4 records never carry one; it is refused
+  with `SDC4DoctypeError` before parsing, and namespace prefixes are read with xmlschema's defused
+  parser.
+
 ## [4.6.3] - 2026-10-31
 
 ### Fixed
