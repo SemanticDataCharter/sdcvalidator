@@ -24,6 +24,7 @@ from xmlschema.validators.exceptions import (
 )
 from xmlschema.validators import XsdAssert, XsdComponent, XsdElement
 from xmlschema.validators.facets import XsdEnumerationFacets, XsdFacet
+from .paths import local_name
 from .constants import ExceptionalValueType, STRUCTURAL_ELEMENTS
 from .error_classifier import ErrorClassifier
 
@@ -182,40 +183,8 @@ class ErrorMapper:
         return self._classifier.is_structural_error(error)
 
     def _extract_element_name(self, xpath: Optional[str]) -> Optional[str]:
-        """
-        Extract the element name from an XPath expression.
-
-        Handles paths like:
-        - /DataModel/xdstring-value
-        - /ns:DataModel/ns:xdstring-value[1]
-        - //xdcount-value
-
-        :param xpath: The XPath expression from the validation error.
-        :return: The local element name (without namespace prefix), or None.
-        """
-        if not xpath:
-            return None
-
-        # Get the last path component
-        parts = xpath.strip('/').split('/')
-        if not parts:
-            return None
-
-        last_part = parts[-1]
-
-        # Remove namespace prefix (e.g., 'sdc4:xdstring-value' -> 'xdstring-value')
-        if ':' in last_part:
-            last_part = last_part.split(':')[-1]
-
-        # Remove predicates (e.g., 'xdstring-value[1]' -> 'xdstring-value')
-        if '[' in last_part:
-            last_part = last_part[:last_part.index('[')]
-
-        return last_part if last_part else None
-
-    # =========================================================================
-    # Error classification helper methods
-    # =========================================================================
+        """The local name of the element an error path ends at (Clark, prefixed or bare; any position index dropped)."""
+        return local_name(xpath)
 
     def _is_missing_required(self, error: XMLSchemaValidationError) -> bool:
         """Check if error indicates missing required element/attribute."""

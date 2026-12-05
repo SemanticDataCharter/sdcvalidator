@@ -14,6 +14,7 @@ Modifies XML instance documents to insert SDC4 ExceptionalValue elements.
 import logging
 from typing import Optional, Dict
 from xml.etree import ElementTree as ET
+from .paths import find as find_by_path, local_name
 from .constants import (
     SDC4_NAMESPACE,
     ExceptionalValueType,
@@ -102,31 +103,8 @@ class InstanceModifier:
         return True
 
     def _extract_element_name_from_xpath(self, xpath: str) -> Optional[str]:
-        """
-        Extract the element name from an XPath expression.
-
-        :param xpath: The XPath expression.
-        :return: The local element name (without namespace prefix), or None.
-        """
-        if not xpath:
-            return None
-
-        # Get the last path component
-        parts = xpath.strip('/').split('/')
-        if not parts:
-            return None
-
-        last_part = parts[-1]
-
-        # Remove namespace prefix (e.g., 'sdc4:xdstring-value' -> 'xdstring-value')
-        if ':' in last_part:
-            last_part = last_part.split(':')[-1]
-
-        # Remove predicates (e.g., 'xdstring-value[1]' -> 'xdstring-value')
-        if '[' in last_part:
-            last_part = last_part[:last_part.index('[')]
-
-        return last_part if last_part else None
+        """The local name of the element an error path ends at (Clark, prefixed or bare; any position index dropped)."""
+        return local_name(xpath)
 
     def _register_namespace(self):
         """Register the SDC4 namespace with ElementTree."""
@@ -178,72 +156,8 @@ class InstanceModifier:
         return None
 
     def _find_element_by_clark_path(self, root: ET.Element, clark_path: str) -> Optional[ET.Element]:
-        """
-        Find an element by traversing a Clark notation path.
-
-        Clark notation: /{namespace}localname/{namespace}localname/...
-
-        :param root: The root element to search from.
-        :param clark_path: The path using Clark notation.
-        :return: The found element or None.
-        """
-        # Parse Clark notation path components
-        # Need to be careful not to split on slashes inside the namespace URI
-        parts = []
-        i = 0
-        while i < len(clark_path):
-            if clark_path[i] == '/':
-                # Skip slashes
-                i += 1
-                continue
-            elif clark_path[i] == '{':
-                # Start of namespaced element: {namespace}localname
-                # Find the matching '}'
-                end_brace = clark_path.index('}', i)
-                # Find the next '/' or end of string
-                next_slash = clark_path.find('/', end_brace)
-                if next_slash == -1:
-                    next_slash = len(clark_path)
-                # Extract the full element name with namespace
-                part = clark_path[i:next_slash]
-                parts.append(part)
-                i = next_slash
-            else:
-                # Element without namespace
-                next_slash = clark_path.find('/', i)
-                if next_slash == -1:
-                    next_slash = len(clark_path)
-                part = clark_path[i:next_slash]
-                parts.append(part)
-                i = next_slash
-
-        if not parts:
-            return None
-
-        # Start from root
-        current = root
-
-        # Check if the first part is the root element itself
-        if parts[0] == root.tag:
-            # Skip the root element in the path
-            parts = parts[1:]
-            if not parts:
-                return root
-
-        # Traverse each part of the path
-        for part in parts:
-            # The part is in Clark notation: {namespace}localname or just localname
-            found = False
-            for child in current:
-                if child.tag == part:
-                    current = child
-                    found = True
-                    break
-
-            if not found:
-                return None
-
-        return current
+        """The element a Clark-form path names, honouring position indexes (see ``paths.find``)."""
+        return find_by_path(root, clark_path)
 
     def _find_parent_element(self, root: ET.Element, child: ET.Element) -> Optional[ET.Element]:
         """

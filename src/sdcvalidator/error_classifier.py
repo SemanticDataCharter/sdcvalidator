@@ -18,6 +18,7 @@ from xmlschema.validators.exceptions import (
     XMLSchemaDecodeError,
     XMLSchemaChildrenValidationError
 )
+from .paths import local_name
 from .constants import ErrorTier, STRUCTURAL_ELEMENTS
 
 
@@ -116,31 +117,8 @@ class ErrorClassifier:
         return False
 
     def _extract_element_name(self, xpath: Optional[str]) -> Optional[str]:
-        """
-        Extract the element name from an XPath expression.
-
-        Handles paths like:
-        - /DataModel/xdstring-value
-        - /ns:DataModel/ns:xdstring-value[1]
-        """
-        if not xpath:
-            return None
-
-        parts = xpath.strip('/').split('/')
-        if not parts:
-            return None
-
-        last_part = parts[-1]
-
-        # Remove namespace prefix
-        if ':' in last_part:
-            last_part = last_part.split(':')[-1]
-
-        # Remove predicates
-        if '[' in last_part:
-            last_part = last_part[:last_part.index('[')]
-
-        return last_part if last_part else None
+        """The local name of the element an error path ends at (Clark, prefixed or bare; any position index dropped)."""
+        return local_name(xpath)
 
     def get_error_summary(self, error: XMLSchemaValidationError) -> Dict[str, str]:
         """
