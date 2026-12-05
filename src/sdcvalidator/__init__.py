@@ -34,7 +34,8 @@ from .validator import (
 from .error_classifier import ErrorClassifier
 from .error_mapper import ErrorMapper
 from .instance_modifier import InstanceModifier
-from .exceptions import SDC4StructuralValidationError, SDC4UnrecoverableError
+from .exceptions import SDC4DoctypeError, SDC4StructuralValidationError, SDC4UnrecoverableError
+from .loading import BUNDLED_REFERENCE_MODEL, REFERENCE_MODEL_URL, load_schema
 from .constants import (
     ErrorTier,
     ExceptionalValueType,
@@ -74,5 +75,9 @@ __all__ = [
     "assert_sdc4_schema_compliance",
     "SDC4SchemaValidationError",
     "build_xsd11_schema",
+    "load_schema",
+    "BUNDLED_REFERENCE_MODEL",
+    "REFERENCE_MODEL_URL",
+    "SDC4DoctypeError",
     "is_substitution_group_restriction_false_positive",
 ]

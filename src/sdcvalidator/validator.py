@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from xmlschema import XMLSchema11, XMLResource
 
 from .xsd11_restriction import build_xsd11_schema
+from .loading import load_schema, refuse_doctype
 from xmlschema.validators.exceptions import XMLSchemaValidationError
 
 from .error_classifier import ErrorClassifier
@@ -135,7 +136,9 @@ class SDC4Validator:
             # build_xsd11_schema preserves strict validation for every case except
             # the valid XSD 1.1 substitution-group restriction that xmlschema
             # false-rejects at build time (see xsd11_restriction).
-            self.schema = build_xsd11_schema(str(schema), validation=validation)
+            # Local files only: the reference model resolves to a copy beside the model or
+            # the bundled one (see loading).
+            self.schema = load_schema(schema, validation=validation)
         else:
             self.schema = schema
 
@@ -158,6 +161,7 @@ class SDC4Validator:
         xmlschema.XMLResource.
         """
         if isinstance(xml_source, (str, Path)):
+            refuse_doctype(xml_source)
             return ET.parse(str(xml_source))
         elif isinstance(xml_source, ET.Element):
             return ET.ElementTree(xml_source)
@@ -189,7 +193,7 @@ class SDC4Validator:
         if isinstance(xml_source, XMLResource):
             return xml_source.get_namespaces(root_only=False)
         if isinstance(xml_source, (str, Path)):
-            return XMLResource(str(xml_source)).get_namespaces(root_only=False)
+            return XMLResource(str(xml_source), defuse='always', allow='local').get_namespaces(root_only=False)
         return None
 
     def _schema_errors(
