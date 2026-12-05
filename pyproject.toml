@@ -35,3 +35,6 @@ sdcvalidator = "sdcvalidator.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+sdcvalidator = ["reference/*.xsd"]
