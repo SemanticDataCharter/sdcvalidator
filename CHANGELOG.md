@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-05
+
 ### Changed
 
 - **Recovery accounts for every error in a value.** A value that fails in more than one element (an
