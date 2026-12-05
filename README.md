@@ -14,6 +14,7 @@
 - Checks SDC4 schema compliance (no `xsd:extension` — only `xsd:restriction`)
 - **Strict validation by default** — catches invalid restriction derivations (wrong element names, type mismatches) at schema load time
 - Converts between XML and JSON using schema-aware conversion
+- **Works offline**: a schema loaded from a file reads local files only. The SDC4 reference model resolves to a `sdc4.xsd` beside the model (SDCStudio packages carry one) or to the copy bundled with sdcvalidator; a schema that includes anything over the network is refused. A record read from a file must not have a DOCTYPE (`SDC4DoctypeError`).
 
 ## Install
 

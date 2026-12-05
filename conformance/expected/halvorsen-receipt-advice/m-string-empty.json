@@ -5,7 +5,10 @@
    {
     "code": "INV",
     "inserted": true,
-    "path": "/{https://semanticdatacharter.com/ns/sdc4/}dm-tog0v0p1zit1xwpxysxwpf3d/{https://semanticdatacharter.com/ns/sdc4/}ms-oocnj5uo4fkqs2zgxc85657g/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-hpkc8xrccpwc3shm4ubm5o47/{https://semanticdatacharter.com/ns/sdc4/}ms-dkc2ccj5te35z9gd4bu1blcq/xdstring-value"
+    "path": "/{https://semanticdatacharter.com/ns/sdc4/}dm-tog0v0p1zit1xwpxysxwpf3d/{https://semanticdatacharter.com/ns/sdc4/}ms-oocnj5uo4fkqs2zgxc85657g/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-hpkc8xrccpwc3shm4ubm5o47/{https://semanticdatacharter.com/ns/sdc4/}ms-dkc2ccj5te35z9gd4bu1blcq/xdstring-value",
+    "paths": [
+     "/{https://semanticdatacharter.com/ns/sdc4/}dm-tog0v0p1zit1xwpxysxwpf3d/{https://semanticdatacharter.com/ns/sdc4/}ms-oocnj5uo4fkqs2zgxc85657g/{https://semanticdatacharter.com/ns/sdc4/}ms-t2tvd3wylxrstdeu5aw6gkw1/{https://semanticdatacharter.com/ns/sdc4/}ms-hpkc8xrccpwc3shm4ubm5o47/{https://semanticdatacharter.com/ns/sdc4/}ms-dkc2ccj5te35z9gd4bu1blcq/xdstring-value"
+    ]
    }
   ],
   "unrecoverable": []

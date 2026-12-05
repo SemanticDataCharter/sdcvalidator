@@ -88,3 +88,7 @@ class SDC4UnrecoverableError(Exception):
     @property
     def error_count(self) -> int:
         return len(self.errors)
+
+
+class SDC4DoctypeError(ValueError):
+    """A record read from a file has a DOCTYPE. SDC4 records never carry one, so it is refused before parsing."""

@@ -1,5 +1,5 @@
 {
- "sdcvalidator": "4.6.3",
+ "sdcvalidator": "4.7.0",
  "reference_model": "reference/sdc4.xsd",
  "cases": [
   {
@@ -63,6 +63,12 @@
    "expected": "expected/halvorsen-credit-note/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-credit-note/m-repeat-second",
+   "model": "models/halvorsen-credit-note/dm-jkuyr38hydqaiwlq5vhp2rjr.xsd",
+   "record": "cases/halvorsen-credit-note/m-repeat-second.xml",
+   "expected": "expected/halvorsen-credit-note/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-credit-note/m-string-empty",
    "model": "models/halvorsen-credit-note/dm-jkuyr38hydqaiwlq5vhp2rjr.xsd",
    "record": "cases/halvorsen-credit-note/m-string-empty.xml",
@@ -85,6 +91,12 @@
    "model": "models/halvorsen-credit-note/dm-jkuyr38hydqaiwlq5vhp2rjr.xsd",
    "record": "cases/halvorsen-credit-note/m-two-errors.xml",
    "expected": "expected/halvorsen-credit-note/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-credit-note/m-two-in-one-value",
+   "model": "models/halvorsen-credit-note/dm-jkuyr38hydqaiwlq5vhp2rjr.xsd",
+   "record": "cases/halvorsen-credit-note/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-credit-note/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-credit-note/s-duplicate-label",
@@ -171,6 +183,12 @@
    "expected": "expected/halvorsen-despatch-advice/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-despatch-advice/m-repeat-second",
+   "model": "models/halvorsen-despatch-advice/dm-cacl4njrwanj15g3p3so8t6h.xsd",
+   "record": "cases/halvorsen-despatch-advice/m-repeat-second.xml",
+   "expected": "expected/halvorsen-despatch-advice/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-despatch-advice/m-string-empty",
    "model": "models/halvorsen-despatch-advice/dm-cacl4njrwanj15g3p3so8t6h.xsd",
    "record": "cases/halvorsen-despatch-advice/m-string-empty.xml",
@@ -193,6 +211,12 @@
    "model": "models/halvorsen-despatch-advice/dm-cacl4njrwanj15g3p3so8t6h.xsd",
    "record": "cases/halvorsen-despatch-advice/m-two-errors.xml",
    "expected": "expected/halvorsen-despatch-advice/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-despatch-advice/m-two-in-one-value",
+   "model": "models/halvorsen-despatch-advice/dm-cacl4njrwanj15g3p3so8t6h.xsd",
+   "record": "cases/halvorsen-despatch-advice/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-despatch-advice/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-despatch-advice/s-duplicate-label",
@@ -285,6 +309,12 @@
    "expected": "expected/halvorsen-invoice/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-invoice/m-repeat-second",
+   "model": "models/halvorsen-invoice/dm-u19w614300a8ot4a7qnn2o1c.xsd",
+   "record": "cases/halvorsen-invoice/m-repeat-second.xml",
+   "expected": "expected/halvorsen-invoice/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-invoice/m-string-empty",
    "model": "models/halvorsen-invoice/dm-u19w614300a8ot4a7qnn2o1c.xsd",
    "record": "cases/halvorsen-invoice/m-string-empty.xml",
@@ -307,6 +337,12 @@
    "model": "models/halvorsen-invoice/dm-u19w614300a8ot4a7qnn2o1c.xsd",
    "record": "cases/halvorsen-invoice/m-two-errors.xml",
    "expected": "expected/halvorsen-invoice/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-invoice/m-two-in-one-value",
+   "model": "models/halvorsen-invoice/dm-u19w614300a8ot4a7qnn2o1c.xsd",
+   "record": "cases/halvorsen-invoice/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-invoice/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-invoice/s-duplicate-label",
@@ -399,6 +435,12 @@
    "expected": "expected/halvorsen-order/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-order/m-repeat-second",
+   "model": "models/halvorsen-order/dm-h8bttbt9afwzf9zs4jhae566.xsd",
+   "record": "cases/halvorsen-order/m-repeat-second.xml",
+   "expected": "expected/halvorsen-order/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-order/m-string-empty",
    "model": "models/halvorsen-order/dm-h8bttbt9afwzf9zs4jhae566.xsd",
    "record": "cases/halvorsen-order/m-string-empty.xml",
@@ -421,6 +463,12 @@
    "model": "models/halvorsen-order/dm-h8bttbt9afwzf9zs4jhae566.xsd",
    "record": "cases/halvorsen-order/m-two-errors.xml",
    "expected": "expected/halvorsen-order/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-order/m-two-in-one-value",
+   "model": "models/halvorsen-order/dm-h8bttbt9afwzf9zs4jhae566.xsd",
+   "record": "cases/halvorsen-order/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-order/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-order/s-duplicate-label",
@@ -513,6 +561,12 @@
    "expected": "expected/halvorsen-order-response/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-order-response/m-repeat-second",
+   "model": "models/halvorsen-order-response/dm-kuntv2wlkw54h7nxe0kqhvi2.xsd",
+   "record": "cases/halvorsen-order-response/m-repeat-second.xml",
+   "expected": "expected/halvorsen-order-response/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-order-response/m-string-empty",
    "model": "models/halvorsen-order-response/dm-kuntv2wlkw54h7nxe0kqhvi2.xsd",
    "record": "cases/halvorsen-order-response/m-string-empty.xml",
@@ -535,6 +589,12 @@
    "model": "models/halvorsen-order-response/dm-kuntv2wlkw54h7nxe0kqhvi2.xsd",
    "record": "cases/halvorsen-order-response/m-two-errors.xml",
    "expected": "expected/halvorsen-order-response/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-order-response/m-two-in-one-value",
+   "model": "models/halvorsen-order-response/dm-kuntv2wlkw54h7nxe0kqhvi2.xsd",
+   "record": "cases/halvorsen-order-response/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-order-response/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-order-response/s-duplicate-label",
@@ -621,6 +681,12 @@
    "expected": "expected/halvorsen-receipt-advice/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-receipt-advice/m-repeat-second",
+   "model": "models/halvorsen-receipt-advice/dm-tog0v0p1zit1xwpxysxwpf3d.xsd",
+   "record": "cases/halvorsen-receipt-advice/m-repeat-second.xml",
+   "expected": "expected/halvorsen-receipt-advice/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-receipt-advice/m-string-empty",
    "model": "models/halvorsen-receipt-advice/dm-tog0v0p1zit1xwpxysxwpf3d.xsd",
    "record": "cases/halvorsen-receipt-advice/m-string-empty.xml",
@@ -643,6 +709,12 @@
    "model": "models/halvorsen-receipt-advice/dm-tog0v0p1zit1xwpxysxwpf3d.xsd",
    "record": "cases/halvorsen-receipt-advice/m-two-errors.xml",
    "expected": "expected/halvorsen-receipt-advice/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-receipt-advice/m-two-in-one-value",
+   "model": "models/halvorsen-receipt-advice/dm-tog0v0p1zit1xwpxysxwpf3d.xsd",
+   "record": "cases/halvorsen-receipt-advice/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-receipt-advice/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-receipt-advice/s-duplicate-label",
@@ -735,6 +807,12 @@
    "expected": "expected/halvorsen-remittance-advice/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-remittance-advice/m-repeat-second",
+   "model": "models/halvorsen-remittance-advice/dm-fgtbf38cj0bwxppxn69etcci.xsd",
+   "record": "cases/halvorsen-remittance-advice/m-repeat-second.xml",
+   "expected": "expected/halvorsen-remittance-advice/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-remittance-advice/m-string-empty",
    "model": "models/halvorsen-remittance-advice/dm-fgtbf38cj0bwxppxn69etcci.xsd",
    "record": "cases/halvorsen-remittance-advice/m-string-empty.xml",
@@ -757,6 +835,12 @@
    "model": "models/halvorsen-remittance-advice/dm-fgtbf38cj0bwxppxn69etcci.xsd",
    "record": "cases/halvorsen-remittance-advice/m-two-errors.xml",
    "expected": "expected/halvorsen-remittance-advice/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-remittance-advice/m-two-in-one-value",
+   "model": "models/halvorsen-remittance-advice/dm-fgtbf38cj0bwxppxn69etcci.xsd",
+   "record": "cases/halvorsen-remittance-advice/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-remittance-advice/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-remittance-advice/s-duplicate-label",
@@ -855,6 +939,12 @@
    "expected": "expected/halvorsen-torvale-order/m-quantity-type.json"
   },
   {
+   "id": "halvorsen-torvale-order/m-repeat-second",
+   "model": "models/halvorsen-torvale-order/dm-cq1fjrvyn0fxl1kyk9y3kr1w.xsd",
+   "record": "cases/halvorsen-torvale-order/m-repeat-second.xml",
+   "expected": "expected/halvorsen-torvale-order/m-repeat-second.json"
+  },
+  {
    "id": "halvorsen-torvale-order/m-string-empty",
    "model": "models/halvorsen-torvale-order/dm-cq1fjrvyn0fxl1kyk9y3kr1w.xsd",
    "record": "cases/halvorsen-torvale-order/m-string-empty.xml",
@@ -877,6 +967,12 @@
    "model": "models/halvorsen-torvale-order/dm-cq1fjrvyn0fxl1kyk9y3kr1w.xsd",
    "record": "cases/halvorsen-torvale-order/m-two-errors.xml",
    "expected": "expected/halvorsen-torvale-order/m-two-errors.json"
+  },
+  {
+   "id": "halvorsen-torvale-order/m-two-in-one-value",
+   "model": "models/halvorsen-torvale-order/dm-cq1fjrvyn0fxl1kyk9y3kr1w.xsd",
+   "record": "cases/halvorsen-torvale-order/m-two-in-one-value.xml",
+   "expected": "expected/halvorsen-torvale-order/m-two-in-one-value.json"
   },
   {
    "id": "halvorsen-torvale-order/s-duplicate-label",

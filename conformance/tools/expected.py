@@ -11,6 +11,7 @@ recovery outcome, and a recovered record whose canonical form (W3C C14N 2.0) is 
 messages are not compared: they are xmlschema's wording, not part of the result.
 """
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -36,14 +37,19 @@ def canonical(tree: ET.ElementTree) -> str:
     return ET.canonicalize(ET.tostring(tree.getroot(), encoding='unicode'), strip_text=False)
 
 
+def plain(path: str) -> str:
+    """A path without position indexes, as the suite compares paths (lists are compared sorted)."""
+    return re.sub(r'\[\d+\]', '', path or '')
+
+
 def result_for(validator: SDC4Validator, record: Path, case_id: str):
     """The comparable result for one record, and the recovered record's canonical text if one is produced."""
     result = validator.validate(str(record))
     out = {
         'valid': result.is_valid,
-        'structural': sorted(e.path for e in result.structural_errors),
+        'structural': sorted(plain(e.path) for e in result.structural_errors),
         'semantic': sorted(
-            ({'path': e.path, 'ev': ev.code if (ev := validator.error_mapper.map_error(e)) else None}
+            ({'path': plain(e.path), 'ev': ev.code if (ev := validator.error_mapper.map_error(e)) else None}
              for e in result.semantic_errors),
             key=lambda e: (e['path'], e['ev'] or ''),
         ),
@@ -54,10 +60,11 @@ def result_for(validator: SDC4Validator, record: Path, case_id: str):
         out['recover'] = {
             'ok': recovery.ok,
             'recoveries': sorted(
-                ({'path': r.path, 'code': r.code, 'inserted': r.inserted} for r in recovery.recoveries),
+                ({'path': plain(r.path), 'paths': sorted(plain(p) for p in r.paths), 'code': r.code, 'inserted': r.inserted}
+                 for r in recovery.recoveries),
                 key=lambda r: (r['path'], r['code']),
             ),
-            'unrecoverable': sorted(e.path for e in recovery.unrecoverable),
+            'unrecoverable': sorted(plain(e.path) for e in recovery.unrecoverable),
         }
         if recovery.inserted:
             recovered_text = canonical(recovery.tree)

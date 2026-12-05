@@ -6,6 +6,41 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-05
+
+### Changed
+
+- **Recovery accounts for every error in a value.** A value that fails in more than one element (an
+  interval's bounds, a temporal value's parts) gets one ExceptionalValue that covers them all, as
+  the reference model allows one per value; `Recovery.paths` lists every failing element and
+  `Recovery.reason` every reason (`path` stays the first). When the codes differ the ExceptionalValue
+  is `INV`. `recover()` checks that every error is either in a recovery's `paths` or in
+  `unrecoverable`; a count that disagrees refuses the record (logged, never raised).
+- **Repeated elements are located by position.** An element with same-named siblings is found by the
+  position xmlschema reports (`ReferenceRange[2]`), so a failure in one of them is recovered in that
+  one. A path step that does not name a single element is never guessed.
+- **Element names are read the same way from every path form** (Clark, prefixed, bare), by one
+  helper (`sdcvalidator.paths`), so the structural-element check holds for namespace-qualified
+  elements too.
+- `validate_and_report()["errors"]` and `iter_errors_with_mapping()` include errors no
+  ExceptionalValue can cover, with `exceptional_value_type` None (they were in `semantic_errors`
+  only).
+- **Schemas load from local files only.** `SDC4Validator(path)` (and the CLI and MCP server, which use
+  it) builds the schema with `allow='local'`. The reference model's URL
+  (`https://semanticdatacharter.com/ns/sdc4/sdc4.xsd`) resolves to a `sdc4.xsd` beside the model when
+  there is one, and otherwise to the copy now bundled with sdcvalidator (byte-identical to the
+  published one), so validation never needs the network. A schema that includes or imports anything
+  over the network is refused. Schemas you build yourself and pass in are unchanged; `load_schema()`
+  gives you the same behaviour.
+- **A record read from a file must not have a DOCTYPE.** SDC4 records never carry one; it is refused
+  with `SDC4DoctypeError` before parsing, and namespace prefixes are read with xmlschema's defused
+  parser.
+
+### Added
+
+- **16 conformance cases**: `m-two-in-one-value` and `m-repeat-second` for each model, 167 in all.
+  Each expected recovery gains `paths`; the expectations are otherwise unchanged.
+
 ## [4.6.3] - 2026-10-31
 
 ### Fixed
