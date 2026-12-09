@@ -6,6 +6,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [4.7.1] - 2026-12-09
+
+### Fixed
+- Recovery no longer places an ExceptionalValue where the schema refuses one. An error on a cluster (an XSD 1.1
+  assertion that requires a member, for one) has a cluster or the record as the parent an ExceptionalValue would go
+  in, and neither can hold one; recovery used to insert an INV there and report the record recovered, though the
+  result failed validation. Such an error is now unrecoverable: `recover()` lists it and `validate_with_recovery`
+  raises `SDC4UnrecoverableError`. The conformance case `halvorsen-torvale-order/m-assertion` now expects the refusal.
+
 ## [4.7.0] - 2026-12-05
 
 ### Changed

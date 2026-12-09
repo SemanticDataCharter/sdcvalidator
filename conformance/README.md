@@ -48,7 +48,7 @@ For each model:
 | `m-repeat-second` | Two repeated elements (ReferenceRange) in one value, only the second failing: the second is the one covered |
 | `m-maxlength`, `m-mininclusive`, `m-maxinclusive` | A value that breaks a length or range facet |
 | `m-pattern` | A value that breaks a pattern |
-| `m-assertion` | A record that fails an XSD 1.1 assertion (the Torvale order model only) |
+| `m-assertion` | A record that fails an XSD 1.1 assertion on a cluster (a required member is missing; the Torvale order model only). No ExceptionalValue can stand in a cluster, so recovery refuses it as unrecoverable |
 | `s-unknown-element`, `s-missing-label`, `s-duplicate-label` | Structural errors |
 | `ev-existing` | A record that already carries an ExceptionalValue |
 

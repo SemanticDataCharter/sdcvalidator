@@ -378,7 +378,11 @@ class SDC4Validator:
             ev_type = self.error_mapper.map_error(error)
             target = self.instance_modifier._find_element_by_xpath(root, error.path) if error.path else None
             parent = self.instance_modifier._find_parent_element(root, target) if target is not None else None
-            if ev_type is None or parent is None or local_name(error.path) in STRUCTURAL_ELEMENTS:
+            # The ExceptionalValue goes in the parent of the element in error. A cluster's or a data model's
+            # content model has no place for one, so an error whose parent is a cluster or the record itself
+            # (an assertion on a cluster that requires a member, say) cannot be covered.
+            if (ev_type is None or parent is None or local_name(error.path) in STRUCTURAL_ELEMENTS
+                    or self._is_container(parent)):
                 result.unrecoverable.append(error)
                 continue
             groups.setdefault(id(parent), (parent, []))[1].append(error)
@@ -406,6 +410,20 @@ class SDC4Validator:
 
         self._account(result, errors, covered_errors)
         return result
+
+    def _is_container(self, element: ET.Element) -> bool:
+        """Whether this element is the record (``dm-<id>``) or a cluster (``ms-<id>`` whose type ``mc-<id>`` derives
+        from ClusterType). Neither can hold an ExceptionalValue."""
+        tag = element.tag if isinstance(element.tag, str) else ""
+        namespace, _, name = tag[1:].partition("}") if tag.startswith("{") else ("", "", tag)
+        if name.startswith("dm-"):
+            return True
+        if not name.startswith("ms-"):
+            return False
+        types = self.schema.maps.types
+        component = types.get(f"{{{namespace}}}mc-{name[3:]}")
+        cluster = types.get(f"{{{namespace}}}ClusterType")
+        return component is not None and cluster is not None and component.is_derived(cluster)
 
     @staticmethod
     def _account(result: RecoveryResult, errors: List[XMLSchemaValidationError],
