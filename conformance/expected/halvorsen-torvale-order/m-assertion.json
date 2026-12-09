@@ -1,19 +1,11 @@
 {
  "recover": {
-  "ok": true,
-  "recoveries": [
-   {
-    "code": "INV",
-    "inserted": true,
-    "path": "/{https://semanticdatacharter.com/ns/sdc4/}dm-cq1fjrvyn0fxl1kyk9y3kr1w/{https://semanticdatacharter.com/ns/sdc4/}ms-t4dco9ogeo04yi6pgl0panb3/{https://semanticdatacharter.com/ns/sdc4/}ms-i7a87peygfjohxwfk5urd3q8",
-    "paths": [
-     "/{https://semanticdatacharter.com/ns/sdc4/}dm-cq1fjrvyn0fxl1kyk9y3kr1w/{https://semanticdatacharter.com/ns/sdc4/}ms-t4dco9ogeo04yi6pgl0panb3/{https://semanticdatacharter.com/ns/sdc4/}ms-i7a87peygfjohxwfk5urd3q8"
-    ]
-   }
-  ],
-  "unrecoverable": []
+  "ok": false,
+  "recoveries": [],
+  "unrecoverable": [
+   "/{https://semanticdatacharter.com/ns/sdc4/}dm-cq1fjrvyn0fxl1kyk9y3kr1w/{https://semanticdatacharter.com/ns/sdc4/}ms-t4dco9ogeo04yi6pgl0panb3/{https://semanticdatacharter.com/ns/sdc4/}ms-i7a87peygfjohxwfk5urd3q8"
+  ]
  },
- "recovered": "expected/halvorsen-torvale-order/m-assertion.recovered.xml",
  "semantic": [
   {
    "ev": "INV",
