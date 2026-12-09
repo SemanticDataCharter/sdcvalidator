@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [4.7.1] - 2026-12-09
+
 ### Fixed
 - Recovery no longer places an ExceptionalValue where the schema refuses one. An error on a cluster (an XSD 1.1
   assertion that requires a member, for one) has a cluster or the record as the parent an ExceptionalValue would go
